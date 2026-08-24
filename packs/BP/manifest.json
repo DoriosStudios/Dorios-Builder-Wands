@@ -5,9 +5,9 @@
   },
   "header": {
     "name": "Dorios’ Builder Wands BP",
-    "description": "v1.0.1 - Dorios Studios",
+    "description": "v1.0.2 - Dorios Studios",
     "uuid": "2f65af75-01d1-4c4a-a4b7-b18a43a3f7c6",
-    "version": [1, 0, 1],
+    "version": [1, 0, 2],
     "min_engine_version": [1, 21, 90]
   },
   "modules": [
@@ -26,7 +26,7 @@
   "dependencies": [
     {
       "uuid": "e1ed5665-27d0-477e-922f-55d747630b33",
-      "version": [1, 0, 1]
+      "version": [1, 0, 2]
     },
     {
       "module_name": "@minecraft/server",

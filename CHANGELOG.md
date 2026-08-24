@@ -1,3 +1,15 @@
+# Dorios’ Builder Wands v1.0.2
+
+This maintenance update improves reliability and performance across the add-on.
+
+## FIXED
+
+- Fixed several bugs affecting the add-on.
+
+## CHANGED
+
+- Made minor optimizations.
+
 # Dorios’ Builder Wands v1.0.1
 
 This update establishes Dorios’ Builder Wands as the add-on's official name across its packs, builds and repository.
