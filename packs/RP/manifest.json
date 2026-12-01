@@ -1,11 +1,13 @@
 {
+  "capabilities": ["pbr"],
+  "metadata": {"product_type": "addon"},
   "format_version": 2,
   "header": {
     "name": "Dorios’ Builder Wands RP",
     "description": "v1.0.2 - Dorios Studios",
     "uuid": "e1ed5665-27d0-477e-922f-55d747630b33",
     "version": [1, 0, 2],
-    "min_engine_version": [1, 21, 90]
+    "min_engine_version": [1, 21, 120]
   },
   "modules": [
     {
