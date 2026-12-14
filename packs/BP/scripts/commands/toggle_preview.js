@@ -1,14 +1,18 @@
 import {
   CommandPermissionLevel,
+  CustomCommandParamType,
   CustomCommandStatus,
   system
 } from "@minecraft/server";
 
 export const BUILDER_WAND_PREVIEW_PROPERTY = "builder_wands:preview_enabled";
 export const BUILDER_WAND_PREVIEW_MODE_PROPERTY = "builder_wands:preview_mode";
+export const BUILDER_WAND_PERSONAL_LIMIT_PROPERTY = "builder_wands:personal_placement_limit";
 
 const PREVIEW_MODE_FULL = "full";
 const PREVIEW_MODE_SMART = "smart";
+const MIN_PERSONAL_PLACEMENT_LIMIT = 1;
+const MAX_PERSONAL_PLACEMENT_LIMIT = 512;
 
 /**
  * Resolves the player that executed the custom command.
@@ -92,6 +96,43 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
       return {
         status: CustomCommandStatus.Success,
         message: `Builder Wand preview mode: ${mode === PREVIEW_MODE_SMART ? "smart outline" : "full block"}.`
+      };
+    }
+  );
+
+  customCommandRegistry.registerCommand(
+    {
+      name: "builder_wands:set_personal_limit",
+      description: "Set your Builder Wand placement limit (1-512 blocks).",
+      mandatoryParameters: [
+        {
+          name: "blocks",
+          type: CustomCommandParamType.Integer
+        }
+      ],
+      permissionLevel: CommandPermissionLevel.Any,
+      cheatsRequired: false
+    },
+    (origin, blocks) => {
+      const player = getPlayerSource(origin);
+      if (!player) {
+        return {
+          status: CustomCommandStatus.Failure,
+          message: "Only players can set a personal Builder Wand limit."
+        };
+      }
+
+      if (!Number.isInteger(blocks) || blocks < MIN_PERSONAL_PLACEMENT_LIMIT || blocks > MAX_PERSONAL_PLACEMENT_LIMIT) {
+        return {
+          status: CustomCommandStatus.Failure,
+          message: `Choose a whole number from ${MIN_PERSONAL_PLACEMENT_LIMIT} to ${MAX_PERSONAL_PLACEMENT_LIMIT}.`
+        };
+      }
+
+      player.setDynamicProperty(BUILDER_WAND_PERSONAL_LIMIT_PROPERTY, blocks);
+      return {
+        status: CustomCommandStatus.Success,
+        message: `Builder Wand personal limit set to ${blocks} blocks.`
       };
     }
   );
